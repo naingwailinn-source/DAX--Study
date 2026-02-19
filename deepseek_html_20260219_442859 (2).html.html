@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAX လက်စွဲ (Category + ရှာဖွေမှု) - မြန်မာ/အင်္ဂလိပ်</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Pyidaungsu', 'Myanmar3', 'Noto Sans Myanmar', system-ui, sans-serif;
+        }
+        body {
+            background: #f0f4f8;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 1600px;
+            width: 100%;
+        }
+        header {
+            margin-bottom: 2rem;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            color: #1e2b3c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        h1 span {
+            background: #005c99;
+            color: white;
+            font-size: 1rem;
+            font-weight: 400;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+        }
+        .subhead {
+            font-size: 1.1rem;
+            color: #2f4b6e;
+            margin-top: 0.3rem;
+            border-left: 4px solid #37a2da;
+            padding-left: 1rem;
+            background: #e9f0f9;
+            border-radius: 0 8px 8px 0;
+            line-height: 1.6;
+            max-width: 1000px;
+        }
+        .filter-section {
+            background: white;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid #d9e1ec;
+        }
+        .search-box {
+            flex: 2 1 250px;
+            position: relative;
+        }
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6f8fbc;
+            font-size: 1.1rem;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 3rem;
+            border: 1px solid #b6c9e0;
+            border-radius: 40px;
+            font-size: 1rem;
+            background: #fafcff;
+            transition: 0.2s;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: #0078d4;
+            box-shadow: 0 0 0 3px rgba(0,120,212,0.1);
+        }
+        .dropdown {
+            flex: 1 1 180px;
+        }
+        .dropdown select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #b6c9e0;
+            border-radius: 40px;
+            font-size: 1rem;
+            background: #fafcff;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1rem;
+        }
+        .lang-switch {
+            background: #e1effb;
+            border: 1px solid #005c99;
+            color: #005c99;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .lang-switch:hover {
+            background: #005c99;
+            color: white;
+        }
+        .stats {
+            flex: 1 1 auto;
+            color: #1e2b3c;
+            background: #edf3fa;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .table-wrapper {
+            background: white;
+            border-radius: 24px;
+            overflow-x: auto;
+            box-shadow: 0 8px 24px rgba(0, 40, 80, 0.1);
+            border: 1px solid #dbe4ee;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
+            min-width: 1000px;
+        }
+        th {
+            background: #1e3b5c;
+            color: white;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 1rem 1.2rem;
+            text-align: left;
+            white-space: nowrap;
+        }
+        td {
+            padding: 1.2rem;
+            border-bottom: 1px solid #e2eaf2;
+            vertical-align: top;
+            background: white;
+            color: #152b40;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .function-name {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-weight: 600;
+            color: #0a4b7a;
+            font-size: 1.05rem;
+            background: #e1effb;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            letter-spacing: -0.2px;
+        }
+        .purpose {
+            color: #1b3b4f;
+            line-height: 1.7;
+            font-size: 0.98rem;
+        }
+        .example-block {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background: #1e2f40;
+            color: #d4f0ff;
+            padding: 1rem 1.2rem;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            border: 1px solid #304a63;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-x: auto;
+            max-height: 500px;
+            box-shadow: inset 0 0 0 1px #2b4055;
+        }
+        .example-block .comment {
+            color: #b8e0b8;
+            font-style: italic;
+        }
+        .syntax-title {
+            color: #ffd966;
+            font-weight: bold;
+            margin-top: 1rem;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+            border-bottom: 1px dashed #4a6a85;
+            padding-bottom: 0.2rem;
+        }
+        .copy-note {
+            font-size: 0.7rem;
+            margin-top: 0.3rem;
+            color: #7f9fbf;
+            text-align: right;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #4c658a;
+        }
+        .category-badge {
+            font-size: 0.7rem;
+            background: #d4e3fd;
+            color: #004b8f;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            margin-left: 0.3rem;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>
+            📐 DAX လက်စွဲ (Category + ရှာဖွေမှု)
+            <span id="lang-indicator">မြန်မာ</span>
+        </h1>
+        <div class="subhead" id="subhead-text">
+            🔍 Category နှင့် Sub Category အလိုက် စီစဉ်ပြီး ရှာဖွေနိုင်။ စာမျက်နှာအပြည့် ကြည့်ရှုနိုင်။
+        </div>
+    </header>
+
+    <div class="filter-section">
+        <div class="search-box">
+            <i>🔍</i>
+            <input type="text" id="searchInput" placeholder="ရှာဖွေရန်... (ဥပမာ - CALCULATE, SUMX, IF)" autofocus>
+        </div>
+        <div class="dropdown">
+            <select id="categorySelect">
+                <option value="all">All Categories / အားလုံး</option>
+            </select>
+        </div>
+        <div class="dropdown">
+            <select id="subCategorySelect">
+                <option value="all">All Sub Categories / အားလုံး</option>
+            </select>
+        </div>
+        <div class="lang-switch" id="langToggle">English</div>
+        <div class="stats" id="statsDisplay">ပြသနေသည် <span id="visibleCount">0</span> ခု (စုစုပေါင်း 37)</div>
+    </div>
+
+    <div class="table-wrapper">
+        <table id="daxTable">
+            <thead>
+                <tr>
+                    <th id="th-function">Function</th>
+                    <th id="th-purpose">ရည်ရွယ်ချက် (ဘာကြောင့်သုံးတာလဲ)</th>
+                    <th id="th-example">ဥပမာ + Syntax ရှင်းလင်းချက်</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- JavaScript နေရာ -->
+            </tbody>
+        </table>
+    </div>
+    <footer id="footer-text">
+        ⚡ မှတ်ချက်များကို <span style="color:#b8e0b8;">အစိမ်းရောင်</span> ဖြင့်ပြထားသည်။ ကုဒ်ကို နှစ်ချက်နှိပ်ပြီး ကူးယူနိုင်ပါသည်။
+    </footer>
+</div>
+
+<script>
+    // ---------- DAX DATA (မြန်မာ + အင်္ဂလိပ်) ပုံပါအတိုင်း ----------
+    const daxFunctions = [
+        // Aggregation & Calculation
+        { name: "SUM", category: "Aggregation", subCategory: "Basic", 
+          purposeMm: "ကော်လံတစ်ခုရှိ ကိန်းဂဏန်းများကို ပေါင်းရန် သုံးသည်။",
+          exampleMm: `// ဥပမာ - ရောင်းအားစုစုပေါင်း\nSUM( Sales[Amount] )\n\n————— Syntax ရှင်းလင်းချက် —————\nSUM( <column> )\n• parameter: ကော်လံတစ်ခု (နံပါတ်အမျိုးအစားဖြစ်ရမည်)။`,
+          purposeEn: "Adds up all numbers in a column.",
+          exampleEn: `// Example - total sales amount\nSUM( Sales[Amount] )\n\n————— Syntax Explanation —————\nSUM( <column> )\n• Parameter: a column (must be numeric).` },
+        { name: "SUMX", category: "Aggregation", subCategory: "Iterator",
+          purposeMm: "တစ်ကြောင်းချင်းစီအတွက် တွက်ချက်ပြီးမှ စုစုပေါင်းတွက်ရန်။",
+          exampleMm: `// ဥပမာ - ရောင်းအား = အရေအတွက် * ဈေးနှုန်း\nSUMX( Sales, Sales[Quantity] * Sales[Price] )\n\n————— Syntax ရှင်းလင်းချက် —————\nSUMX( <table> , <expression> )\n• ပထမ: ဇယား\n• ဒုတိယ: တစ်ကြောင်းချင်းစီအတွက် တွက်ချက်မည့် ဖော်မြူလာ`,
+          purposeEn: "Evaluates an expression for each row and then sums the results.",
+          exampleEn: `// Example - revenue = quantity * price\nSUMX( Sales, Sales[Quantity] * Sales[Price] )\n\n————— Syntax Explanation —————\nSUMX( <table> , <expression> )\n• First: table\n• Second: expression to evaluate for each row` },
+        { name: "AVERAGE", category: "Aggregation", subCategory: "Basic",
+          purposeMm: "ကော်လံတစ်ခုရှိ ကိန်းဂဏန်းများ၏ ပျမ်းမျှကို တွက်ရန်။",
+          exampleMm: `// ဥပမာ - ပျမ်းမျှရောင်းအား\nAVERAGE( Sales[Amount] )\n\n————— Syntax ရှင်းလင်းချက် —————\nAVERAGE( <column> )\n• parameter: ကော်လံတစ်ခု (နံပါတ်အမျိုးအစား)။`,
+          purposeEn: "Returns the average (arithmetic mean) of all numbers in a column.",
+          exampleEn: `// Example - average sales amount\nAVERAGE( Sales[Amount] )\n\n————— Syntax Explanation —————\nAVERAGE( <column> )\n• Parameter: a numeric column.` },
+        { name: "AVERAGEX", category: "Aggregation", subCategory: "Iterator",
+          purposeMm: "တစ်ကြောင်းချင်းစီအတွက် တွက်ချက်ပြီးမှ ပျမ်းမျှရှာရန်။",
+          exampleMm: `// ဥပမာ - ပျမ်းမျှအမြတ် (တစ်ကြောင်းချင်းစီအတွက် အမြတ်တွက်ပြီးမှ)\nAVERAGEX( Sales, Sales[Amount] - Sales[Cost] )\n\n————— Syntax ရှင်းလင်းချက် —————\nAVERAGEX( <table> , <expression> )\n• ပထမ: ဇယား\n• ဒုတိယ: တစ်ကြောင်းချင်းစီအတွက် တွက်ချက်မည့် ဖော်မြူလာ`,
+          purposeEn: "Calculates the average of an expression evaluated over a table.",
+          exampleEn: `// Example - average profit per row\nAVERAGEX( Sales, Sales[Amount] - Sales[Cost] )\n\n————— Syntax Explanation —————\nAVERAGEX( <table> , <expression> )\n• First: table\n• Second: expression to evaluate for each row` },
+        { name: "COUNT", category: "Aggregation", subCategory: "Basic",
+          purposeMm: "ကော်လံတစ်ခုရှိ ကိန်းဂဏန်းများကို ရေတွက်ရန်။",
+          exampleMm: `// ဥပမာ - ရောင်းအားပါသော အတန်းအရေအတွက်\nCOUNT( Sales[Amount] )\n\n————— Syntax ရှင်းလင်းချက် —————\nCOUNT( <column> )\n• parameter: ကော်လံတစ်ခု (နံပါတ်များကိုသာ ရေတွက်မည်)။`,
+          purposeEn: "Counts the number of numeric values in a column.",
+          exampleEn: `// Example - count of rows with amount\nCOUNT( Sales[Amount] )\n\n————— Syntax Explanation —————\nCOUNT( <column> )\n• Parameter: a column (counts only numeric values).` },
+        { name: "COUNTX", category: "Aggregation", subCategory: "Iterator",
+          purposeMm: "တစ်ကြောင်းချင်းစီအတွက် တွက်ချက်ပြီးမှ ရလဒ်များကို ရေတွက်ရန်။",
+          exampleMm: `// ဥပမာ - အမြတ်ရှိသော အတန်းအရေအတွက်\nCOUNTX( Sales, Sales[Amount] - Sales[Cost] )\n\n————— Syntax ရှင်းလင်းချက် —————\nCOUNTX( <table> , <expression> )\n• ပထမ: ဇယား\n• ဒုတိယ: တစ်ကြောင်းချင်းစီအတွက် တွက်ချက်မည့် ဖော်မြူလာ`,
+          purposeEn: "Evaluates an expression for each row and counts the number of numeric results.",
+          exampleEn: `// Example - count rows where profit is numeric\nCOUNTX( Sales, Sales[Amount] - Sales[Cost] )\n\n————— Syntax Explanation —————\nCOUNTX( <table> , <expression> )\n• First: table\n• Second: expression to evaluate for each row` },
+        { name: "COUNTROWS", category: "Aggregation", subCategory: "Table",
+          purposeMm: "ဇယားတစ်ခုရှိ အတန်းအရေအတွက်ကို ရေတွက်ရန်။",
+          exampleMm: `// ဥပမာ - ရောင်းအားဇယားရှိ စုစုပေါင်းအတန်းအရေအတွက်\nCOUNTROWS( Sales )\n\n————— Syntax ရှင်းလင်းချက် —————\nCOUNTROWS( <table> )\n• parameter: ဇယားတစ်ခု။`,
+          purposeEn: "Counts the number of rows in a table.",
+          exampleEn: `// Example - total rows in Sales table\nCOUNTROWS( Sales )\n\n————— Syntax Explanation —————\nCOUNTROWS( <table> )\n• Parameter: a table.` },
+        { name: "MIN", category: "Aggregation", subCategory: "Basic",
+          purposeMm: "ကော်လံတစ်ခုရှိ အငယ်ဆုံးတန်ဖိုးကို ရှာရန်။",
+          exampleMm: `// ဥပမာ - အနည်းဆုံးရောင်းအား\nMIN( Sales[Amount] )\n\n————— Syntax ရှင်းလင်းချက် —————\nMIN( <column> )\n• parameter: ကော်လံတစ်ခု။`,
+          purposeEn: "Returns the smallest numeric value in a column.",
+          exampleEn: `// Example - minimum sales amount\nMIN( Sales[Amount] )\n\n————— Syntax Explanation —————\nMIN( <column> )\n• Parameter: a column.` },
+        { name: "MAX", category: "Aggregation", subCategory: "Basic",
+          purposeMm: "ကော်လံတစ်ခုရှိ အကြီးဆုံးတန်ဖိုးကို ရှာရန်။",
+          exampleMm: `// ဥပမာ - အများဆုံးရောင်းအား\nMAX( Sales[Amount] )\n\n————— Syntax ရှင်းလင်းချက် —————\nMAX( <column> )\n• parameter: ကော်လံတစ်ခု။`,
+          purposeEn: "Returns the largest numeric value in a column.",
+          exampleEn: `// Example - maximum sales amount\nMAX( Sales[Amount] )\n\n————— Syntax Explanation —————\nMAX( <column> )\n• Parameter: a column.` },
+        { name: "CALCULATE", category: "Aggregation", subCategory: "Filter",
+          purposeMm: "လက်ရှိ filter ကို ပြောင်းလဲကာ တွက်ချက်မှုများ ပြုလုပ်ရန်။",
+          exampleMm: `// ဥပမာ - အီလက်ထရွန်းနစ်ပစ္စည်းရောင်းအား\nCALCULATE( SUM(Sales[Amount]), Product[Category] = "Electronics" )\n\n————— Syntax ရှင်းလင်းချက် —————\nCALCULATE( <expression> , <filter1> , <filter2> , ... )\n• ပထမ: တွက်ချင်သော တန်ဖိုး\n• နောက်မှ: filter များ (တစ်ခုထက်ပိုနိုင်)`,
+          purposeEn: "Evaluates an expression in a modified filter context.",
+          exampleEn: `// Example - sales for Electronics category\nCALCULATE( SUM(Sales[Amount]), Product[Category] = "Electronics" )\n\n————— Syntax Explanation —————\nCALCULATE( <expression> , <filter1> , <filter2> , ... )\n• First: expression to evaluate\n• Following: filters (multiple allowed)` },
+
+        // Logical Functions
+        { name: "IF", category: "Logical", subCategory: "Conditional",
+          purposeMm: "အခြေအနေတစ်ခုကို စစ်ဆေးပြီး ရလဒ်နှစ်မျိုးအနက် တစ်ခုကို ပြန်ရန်။",
+          exampleMm: `// ဥပမာ - အကယ်၍ ရောင်းအား > 1000 ရှိရင် "High" မဟုတ်ရင် "Low"\nIF( SUM(Sales[Amount]) > 1000, "High", "Low" )\n\n————— Syntax ရှင်းလင်းချက် —————\nIF( <logical_test> , <value_if_true> , <value_if_false> )\n• ပထမ: စစ်ဆေးမည့် အခြေအနေ\n• ဒုတိယ: မှန်လျှင် ပြမည့်တန်ဖိုး\n• တတိယ: မှားလျှင် ပြမည့်တန်ဖိုး`,
+          purposeEn: "Checks a condition and returns one value if true, another if false.",
+          exampleEn: `// Example - classify sales\nIF( SUM(Sales[Amount]) > 1000, "High", "Low" )\n\n————— Syntax Explanation —————\nIF( <logical_test> , <value_if_true> , <value_if_false> )` },
+        { name: "IFERROR", category: "Logical", subCategory: "Error Handling",
+          purposeMm: "အမှားတစ်ခုခုဖြစ်ခဲ့လျှင် သတ်မှတ်ထားသော တန်ဖိုးကို ပြန်ရန်။",
+          exampleMm: `// ဥပမာ - ပိုင်းခြေသုညဖြစ်လျှင် ၀ ပြမည်\nIFERROR( [Profit] / [Sales], 0 )\n\n————— Syntax ရှင်းလင်းချက် —————\nIFERROR( <value> , <value_if_error> )\n• ပထမ: စစ်ဆေးမည့် တန်ဖိုး\n• ဒုတိယ: အမှားဖြစ်လျှင် ပြမည့်တန်ဖိုး`,
+          purposeEn: "Returns a specified value if the expression returns an error; otherwise returns the expression itself.",
+          exampleEn: `// Example - division with error handling\nIFERROR( [Profit] / [Sales], 0 )\n\n————— Syntax Explanation —————\nIFERROR( <value> , <value_if_error> )` },
+        { name: "SWITCH", category: "Logical", subCategory: "Conditional",
+          purposeMm: "တန်ဖိုးတစ်ခုကို စစ်ဆေးပြီး ကိုက်ညီသော ရလဒ်ကို ပြန်ရန် (IF အစားထိုး)။",
+          exampleMm: `// ဥပမာ - ရောင်းအားအဆင့်သတ်မှတ်ခြင်း\nSWITCH( TRUE(), [Total Sales] > 10000, "High", [Total Sales] > 5000, "Medium", "Low" )\n\n————— Syntax ရှင်းလင်းချက် —————\nSWITCH( <expression> , <value1> , <result1> , <value2> , <result2> , ... , <else> )\n• ပထမ: စစ်ဆေးမည့် တန်ဖိုး\n• နောက်မှ: တန်ဖိုးနှင့်ရလဒ် အတွဲများ\n• နောက်ဆုံး: မကိုက်ညီပါက ပြမည့်တန်ဖိုး`,
+          purposeEn: "Evaluates an expression against a list of values and returns one of multiple result expressions.",
+          exampleEn: `// Example - sales tier\nSWITCH( TRUE(), [Total Sales] > 10000, "High", [Total Sales] > 5000, "Medium", "Low" )\n\n————— Syntax Explanation —————\nSWITCH( <expression> , <value1> , <result1> , <value2> , <result2> , ... , <else> )` },
+        { name: "AND", category: "Logical", subCategory: "Operator",
+          purposeMm: "အခြေအနေနှစ်ခုလုံး မှန်မှသာ TRUE ပြန်ရန်။",
+          exampleMm: `// ဥပမာ - ရောင်းအား > 1000 နှင့် အရေအတွက် > 10 ဖြစ်လျှင်\nIF( AND( [Total Sales] > 1000, [Total Quantity] > 10 ), "Valid", "Invalid" )\n\n————— Syntax ရှင်းလင်းချက် —————\nAND( <logical1> , <logical2> )\n• နှစ်ခုလုံးမှန်မှ TRUE ပြန်။`,
+          purposeEn: "Returns TRUE if all arguments are TRUE.",
+          exampleEn: `// Example - both conditions true\nIF( AND( [Total Sales] > 1000, [Total Quantity] > 10 ), "Valid", "Invalid" )\n\n————— Syntax Explanation —————\nAND( <logical1> , <logical2> )` },
+        { name: "OR", category: "Logical", subCategory: "Operator",
+          purposeMm: "အခြေအနေတစ်ခုခု မှန်လျှင် TRUE ပြန်ရန်။",
+          exampleMm: `// ဥပမာ - ရောင်းအား > 1000 သို့မဟုတ် အရေအတွက် > 10 ဖြစ်လျှင်\nIF( OR( [Total Sales] > 1000, [Total Quantity] > 10 ), "Valid", "Invalid" )\n\n————— Syntax ရှင်းလင်းချက် —————\nOR( <logical1> , <logical2> )\n• တစ်ခုခုမှန်ရင် TRUE ပြန်။`,
+          purposeEn: "Returns TRUE if any argument is TRUE.",
+          exampleEn: `// Example - either condition true\nIF( OR( [Total Sales] > 1000, [Total Quantity] > 10 ), "Valid", "Invalid" )\n\n————— Syntax Explanation —————\nOR( <logical1> , <logical2> )` },
+        { name: "NOT", category: "Logical", subCategory: "Operator",
+          purposeMm: "အခြေအနေတစ်ခုရဲ့ ဆန့်ကျင်ဘက်ကို ပြန်ရန်။",
+          exampleMm: `// ဥပမာ - ရောင်းအား 1000 ထက် မကြီးလျှင်\nIF( NOT( [Total Sales] > 1000 ), "Low", "High" )\n\n————— Syntax ရှင်းလင်းချက် —————\nNOT( <logical> )\n• မှန်ရင် FALSE, မှားရင် TRUE ပြန်။`,
+          purposeEn: "Returns the opposite logical value.",
+          exampleEn: `// Example - sales not greater than 1000\nIF( NOT( [Total Sales] > 1000 ), "Low", "High" )\n\n————— Syntax Explanation —————\nNOT( <logical> )` },
+
+        // Date & Time
+        { name: "TODAY", category: "Date & Time", subCategory: "Current",
+          purposeMm: "ယနေ့ရက်စွဲကို ပြန်ရန်။",
+          exampleMm: `// ဥပမာ - ယနေ့ရက်စွဲ\nTODAY()\n\n————— Syntax ရှင်းလင်းချက် —————\nTODAY()\n• parameter မလို။`,
+          purposeEn: "Returns the current date.",
+          exampleEn: `// Example - today's date\nTODAY()\n\n————— Syntax Explanation —————\nTODAY()\n• No parameters.` },
+        { name: "NOW", category: "Date & Time", subCategory: "Current",
+          purposeMm: "ယနေ့ရက်စွဲနှင့် အချိန်ကို ပြန်ရန်။",
+          exampleMm: `// ဥပမာ - ယခုအချိန်\nNOW()\n\n————— Syntax ရှင်းလင်းချက် —————\nNOW()\n• parameter မလို။`,
+          purposeEn: "Returns the current date and time.",
+          exampleEn: `// Example - current date and time\nNOW()\n\n————— Syntax Explanation —————\nNOW()` },
+        { name: "DATE", category: "Date & Time", subCategory: "Construction",
+          purposeMm: "နှစ်၊လ၊ရက်မှ ရက်စွဲတစ်ခု ဖန်တီးရန်။",
+          exampleMm: `// ဥပမာ - ၂၀၂၃ ခုနှစ်၊ ဒီဇင်ဘာလ ၃၁ ရက်\nDATE(2023, 12, 31)\n\n————— Syntax ရှင်းလင်းချက် —————\nDATE( <year> , <month> , <day> )\n• parameter သုံးခု (နှစ်၊လ၊ရက်)။`,
+          purposeEn: "Returns a date from year, month, and day.",
+          exampleEn: `// Example - December 31, 2023\nDATE(2023, 12, 31)\n\n————— Syntax Explanation —————\nDATE( <year> , <month> , <day> )` },
+        { name: "DATEDIFF", category: "Date & Time", subCategory: "Calculation",
+          purposeMm: "ရက်စွဲနှစ်ခုကြားက ကာလကို တွက်ရန်။",
+          exampleMm: `// ဥပမာ - ရက်အရေအတွက် ကွာခြားမှု\nDATEDIFF( [OrderDate], [ShipDate], DAY )\n\n————— Syntax ရှင်းလင်းချက် —————\nDATEDIFF( <start_date> , <end_date> , <interval> )\n• interval: DAY, MONTH, QUARTER, YEAR စသည်။`,
+          purposeEn: "Returns the number of interval boundaries crossed between two dates.",
+          exampleEn: `// Example - days between order and ship\nDATEDIFF( [OrderDate], [ShipDate], DAY )\n\n————— Syntax Explanation —————\nDATEDIFF( <start_date> , <end_date> , <interval> )` },
+        { name: "YEAR", category: "Date & Time", subCategory: "Extraction",
+          purposeMm: "ရက်စွဲတစ်ခုမှ ခုနှစ်ကို ထုတ်ရန်။",
+          exampleMm: `// ဥပမာ - မှာယူရက်စွဲ၏ ခုနှစ်\nYEAR( [OrderDate] )\n\n————— Syntax ရှင်းလင်းချက် —————\nYEAR( <date> )`,
+          purposeEn: "Returns the year from a date.",
+          exampleEn: `// Example - year of order date\nYEAR( [OrderDate] )\n\n————— Syntax Explanation —————\nYEAR( <date> )` },
+        { name: "MONTH", category: "Date & Time", subCategory: "Extraction",
+          purposeMm: "ရက်စွဲတစ်ခုမှ လကို ထုတ်ရန်။",
+          exampleMm: `// ဥပမာ - မှာယူရက်စွဲ၏ လ\nMONTH( [OrderDate] )\n\n————— Syntax ရှင်းလင်းချက် —————\nMONTH( <date> )`,
+          purposeEn: "Returns the month from a date.",
+          exampleEn: `// Example - month of order date\nMONTH( [OrderDate] )\n\n————— Syntax Explanation —————\nMONTH( <date> )` },
+        { name: "DAY", category: "Date & Time", subCategory: "Extraction",
+          purposeMm: "ရက်စွဲတစ်ခုမှ ရက်ကို ထုတ်ရန်။",
+          exampleMm: `// ဥပမာ - မှာယူရက်စွဲ၏ ရက်\nDAY( [OrderDate] )\n\n————— Syntax ရှင်းလင်းချက် —————\nDAY( <date> )`,
+          purposeEn: "Returns the day from a date.",
+          exampleEn: `// Example - day of order date\nDAY( [OrderDate] )\n\n————— Syntax Explanation —————\nDAY( <date> )` },
+        { name: "WEEKDAY", category: "Date & Time", subCategory: "Extraction",
+          purposeMm: "ရက်စွဲတစ်ခုရဲ့ ရက်သတ္တပတ်အညွှန်းကိန်း (တနင်္ဂနွေ=1 စသည်) ကို ပြန်ရန်။",
+          exampleMm: `// ဥပမာ - မှာယူရက်စွဲရဲ့ ရက်သတ္တပတ်နေ့အမှတ်\nWEEKDAY( [OrderDate] )\n\n————— Syntax ရှင်းလင်းချက် —————\nWEEKDAY( <date> , [<return_type>] )\n• return_type: 1=တနင်္ဂနွေ(၁)မှစ၊ 2=တနင်္လာ(၁)မှစ စသည်။`,
+          purposeEn: "Returns a number from 1 to 7 identifying the day of the week.",
+          exampleEn: `// Example - weekday of order date\nWEEKDAY( [OrderDate] )\n\n————— Syntax Explanation —————\nWEEKDAY( <date> , [<return_type>] )` },
+        { name: "TIME", category: "Date & Time", subCategory: "Construction",
+          purposeMm: "နာရီ၊မိနစ်၊စက္ကန့်မှ အချိန်တစ်ခု ဖန်တီးရန်။",
+          exampleMm: `// ဥပမာ - ညနေ ၃:၃၀:၀၀\nTIME(15, 30, 0)\n\n————— Syntax ရှင်းလင်းချက် —————\nTIME( <hour> , <minute> , <second> )`,
+          purposeEn: "Returns a time from hour, minute, and second.",
+          exampleEn: `// Example - 3:30 PM\nTIME(15, 30, 0)\n\n————— Syntax Explanation —————\nTIME( <hour> , <minute> , <second> )` },
+
+        // Text Functions
+        { name: "CONCATENATE", category: "Text", subCategory: "Join",
+          purposeMm: "စာသားနှစ်ခုကို ပေါင်းရန်။",
+          exampleMm: `// ဥပမာ - "John" နှင့် "Doe" ကို "JohnDoe" အဖြစ်\nCONCATENATE( "John", "Doe" )\n\n————— Syntax ရှင်းလင်းချက် —————\nCONCATENATE( <text1> , <text2> )\n• စာသားနှစ်ခုကို ဆက်ရန်။`,
+          purposeEn: "Joins two text strings into one.",
+          exampleEn: `// Example - "John" and "Doe" becomes "JohnDoe"\nCONCATENATE( "John", "Doe" )\n\n————— Syntax Explanation —————\nCONCATENATE( <text1> , <text2> )` },
+        { name: "LEFT", category: "Text", subCategory: "Extraction",
+          purposeMm: "စာသားတစ်ခု၏ ဘယ်ဘက်အက္ခရာများကို ဖြတ်ယူရန်။",
+          exampleMm: `// ဥပမာ - "Hello" ၏ ပထမ ၂ လုံး "He"\nLEFT( "Hello", 2 )\n\n————— Syntax ရှင်းလင်းချက် —————\nLEFT( <text> , <num_chars> )\n• ပထမ: စာသား\n• ဒုတိယ: ဖြတ်ယူမည့် အက္ခရာအရေအတွက်`,
+          purposeEn: "Returns the first characters of a text string.",
+          exampleEn: `// Example - first 2 characters of "Hello"\nLEFT( "Hello", 2 )\n\n————— Syntax Explanation —————\nLEFT( <text> , <num_chars> )` },
+        { name: "RIGHT", category: "Text", subCategory: "Extraction",
+          purposeMm: "စာသားတစ်ခု၏ ညာဘက်အက္ခရာများကို ဖြတ်ယူရန်။",
+          exampleMm: `// ဥပမာ - "Hello" ၏ နောက်ဆုံး ၂ လုံး "lo"\nRIGHT( "Hello", 2 )\n\n————— Syntax ရှင်းလင်းချက် —————\nRIGHT( <text> , <num_chars> )`,
+          purposeEn: "Returns the last characters of a text string.",
+          exampleEn: `// Example - last 2 characters of "Hello"\nRIGHT( "Hello", 2 )\n\n————— Syntax Explanation —————\nRIGHT( <text> , <num_chars> )` },
+        { name: "MID", category: "Text", subCategory: "Extraction",
+          purposeMm: "စာသားတစ်ခု၏ အလယ်မှ အက္ခရာများကို ဖြတ်ယူရန်။",
+          exampleMm: `// ဥပမာ - "Hello" ၏ ဒုတိယနေရာမှ ၂ လုံး "el"\nMID( "Hello", 2, 2 )\n\n————— Syntax ရှင်းလင်းချက် —————\nMID( <text> , <start_num> , <num_chars> )\n• ပထမ: စာသား\n• ဒုတိယ: စတင်မည့်နေရာ\n• တတိယ: ဖြတ်ယူမည့် အရေအတွက်`,
+          purposeEn: "Returns a specific number of characters from a text string starting at a specified position.",
+          exampleEn: `// Example - starting at 2, get 2 chars: "el"\nMID( "Hello", 2, 2 )\n\n————— Syntax Explanation —————\nMID( <text> , <start_num> , <num_chars> )` },
+        { name: "FIND", category: "Text", subCategory: "Search",
+          purposeMm: "စာသားတစ်ခုအတွင်း ရှာဖွေမည့်စာသား၏ တည်နေရာကို ရှာရန် (စာလုံးအကြီး/အသေး ခွဲခြား)။",
+          exampleMm: `// ဥပမာ - "Hello World" ထဲက "World" ၏ စတင်နေရာ (၇)\nFIND( "World", "Hello World", 1 )\n\n————— Syntax ရှင်းလင်းချက် —————\nFIND( <find_text> , <within_text> , [<start_num>] , [<not_found_value>] )\n• စာလုံးအကြီး/အသေး ခွဲခြားသည်။`,
+          purposeEn: "Returns the starting position of one text string within another (case-sensitive).",
+          exampleEn: `// Example - position of "World" in "Hello World"\nFIND( "World", "Hello World", 1 )\n\n————— Syntax Explanation —————\nFIND( <find_text> , <within_text> , [<start_num>] , [<not_found_value>] )` },
+        { name: "SEARCH", category: "Text", subCategory: "Search",
+          purposeMm: "FIND နှင့်အတူတူဖြစ်သော်လည်း စာလုံးအကြီး/အသေး မခွဲခြား။",
+          exampleMm: `// ဥပမာ - "world" ကို ရှာဖွေခြင်း (စာလုံးအကြီး/အသေး မခွဲ)\nSEARCH( "world", "Hello World", 1 )\n\n————— Syntax ရှင်းလင်းချက် —————\nSEARCH( <find_text> , <within_text> , [<start_num>] , [<not_found_value>] )\n• စာလုံးအကြီး/အသေး မခွဲခြား။`,
+          purposeEn: "Returns the starting position of one text string within another (case-insensitive).",
+          exampleEn: `// Example - find "world" (case-insensitive)\nSEARCH( "world", "Hello World", 1 )\n\n————— Syntax Explanation —————\nSEARCH( <find_text> , <within_text> , [<start_num>] , [<not_found_value>] )` },
+        { name: "UPPER", category: "Text", subCategory: "Format",
+          purposeMm: "စာသားကို စာလုံးအကြီးအဖြစ် ပြောင်းရန်။",
+          exampleMm: `// ဥပမာ - "hello" ကို "HELLO" အဖြစ်\nUPPER( "hello" )\n\n————— Syntax ရှင်းလင်းချက် —————\nUPPER( <text> )`,
+          purposeEn: "Converts a text string to uppercase.",
+          exampleEn: `// Example - "hello" becomes "HELLO"\nUPPER( "hello" )\n\n————— Syntax Explanation —————\nUPPER( <text> )` },
+        { name: "LOWER", category: "Text", subCategory: "Format",
+          purposeMm: "စာသားကို စာလုံးအသေးအဖြစ် ပြောင်းရန်။",
+          exampleMm: `// ဥပမာ - "HELLO" ကို "hello" အဖြစ်\nLOWER( "HELLO" )\n\n————— Syntax ရှင်းလင်းချက် —————\nLOWER( <text> )`,
+          purposeEn: "Converts a text string to lowercase.",
+          exampleEn: `// Example - "HELLO" becomes "hello"\nLOWER( "HELLO" )\n\n————— Syntax Explanation —————\nLOWER( <text> )` },
+        { name: "TRIM", category: "Text", subCategory: "Format",
+          purposeMm: "စာသားမှ ရှေ့နှင့်နောက်က space များကို ဖြတ်တောက်ရန်။",
+          exampleMm: `// ဥပမာ - "  Hello  " ကို "Hello" အဖြစ်\nTRIM( "  Hello  " )\n\n————— Syntax ရှင်းလင်းချက် —————\nTRIM( <text> )`,
+          purposeEn: "Removes leading and trailing spaces from a text string.",
+          exampleEn: `// Example - "  Hello  " becomes "Hello"\nTRIM( "  Hello  " )\n\n————— Syntax Explanation —————\nTRIM( <text> )` },
+        { name: "SUBSTITUTE", category: "Text", subCategory: "Replace",
+          purposeMm: "စာသားထဲရှိ စာသားဟောင်းကို စာသားအသစ်ဖြင့် အစားထိုးရန်။",
+          exampleMm: `// ဥပမာ - "Hello World" ထဲက "World" ကို "Universe" ဖြင့် အစားထိုး\nSUBSTITUTE( "Hello World", "World", "Universe" )\n\n————— Syntax ရှင်းလင်းချက် —————\nSUBSTITUTE( <text> , <old_text> , <new_text> , [<instance_num>] )\n• instance_num: ဘယ်နေရာမှာပါတဲ့ဟာကို အစားထိုးမလဲ (optional)။`,
+          purposeEn: "Replaces existing text with new text in a text string.",
+          exampleEn: `// Example - replace "World" with "Universe"\nSUBSTITUTE( "Hello World", "World", "Universe" )\n\n————— Syntax Explanation —————\nSUBSTITUTE( <text> , <old_text> , <new_text> , [<instance_num>] )` },
+
+        // Row & Filter Context
+        { name: "RELATED", category: "Row & Filter Context", subCategory: "Row",
+          purposeMm: "ဆက်စပ်ဇယားမှ ကော်လံတစ်ခုကို ယူရန် (many-to-one)။",
+          exampleMm: `// ဥပမာ - Product ဇယားမှ Category ကို Sales ဇယားထဲသို့ ယူခြင်း\nRELATED( Product[Category] )\n\n————— Syntax ရှင်းလင်းချက် —————\nRELATED( <column> )\n• parameter: ဆက်စပ်ဇယားရှိ ကော်လံတစ်ခု။`,
+          purposeEn: "Returns a related value from another table (many-to-one relationship).",
+          exampleEn: `// Example - get category from Product table in Sales table\nRELATED( Product[Category] )\n\n————— Syntax Explanation —————\nRELATED( <column> )` },
+        { name: "RELATEDTABLE", category: "Row & Filter Context", subCategory: "Table",
+          purposeMm: "ဆက်စပ်ဇယားမှ အတန်းများကို ယူရန် (one-to-many)။",
+          exampleMm: `// ဥပမာ - ဝယ်သူတစ်ဦးစီအတွက် ရောင်းအားအတန်းများ\nRELATEDTABLE( Sales )\n\n————— Syntax ရှင်းလင်းချက် —————\nRELATEDTABLE( <table> )\n• parameter: ဆက်စပ်ဇယား။`,
+          purposeEn: "Returns a table of related rows from another table (one-to-many relationship).",
+          exampleEn: `// Example - sales rows for each customer\nRELATEDTABLE( Sales )\n\n————— Syntax Explanation —————\nRELATEDTABLE( <table> )` },
+        // USERELATIONSHIP added here
+        { name: "USERELATIONSHIP", category: "Row & Filter Context", subCategory: "Relationship",
+          purposeMm: "မလှုပ်ရှားသော (Inactive) ဆက်သွယ်ချက်ကို အသက်သွင်းရန်။ CALCULATE အတွင်းမှာ filter အနေနဲ့ ထည့်သုံးရတယ်။",
+          exampleMm: `// ဥပမာ - ပို့ဆောင်ရက်စွဲဖြင့် ရောင်းအားတွက်ချက်ခြင်း\nCALCULATE( SUM(Sales[Amount]), USERELATIONSHIP(Sales[ShipDate], 'Date'[Date]) )\n\n// ၂၀၂၃ ခုနှစ်အတွင်း ပို့ဆောင်ခဲ့သော ရောင်းအား\nCALCULATE( SUM(Sales[Amount]), USERELATIONSHIP(Sales[ShipDate], 'Date'[Date]), 'Date'[Year] = 2023 )\n\n————— Syntax ရှင်းလင်းချက် —————\nUSERELATIONSHIP( <column1> , <column2> )\n• CALCULATE အတွင်းမှာ filter အနေနဲ့ ထည့်သုံးရတယ်။\n• ကော်လံနှစ်ခုကြားက ဆက်သွယ်ချက်ကို ယာယီအသက်သွင်းပေးတယ်။`,
+          purposeEn: "Specifies an existing relationship to be used in a CALCULATE expression. Activates an inactive relationship for the duration of the calculation.",
+          exampleEn: `// Example - calculate sales using ship date instead of order date\nCALCULATE( SUM(Sales[Amount]), USERELATIONSHIP(Sales[ShipDate], 'Date'[Date]) )\n\n// With additional filter\nCALCULATE( SUM(Sales[Amount]), USERELATIONSHIP(Sales[ShipDate], 'Date'[Date]), 'Date'[Year] = 2023 )\n\n————— Syntax Explanation —————\nUSERELATIONSHIP( <column1> , <column2> )\n• Used as a filter inside CALCULATE.\n• Temporarily activates the relationship between column1 and column2.` },
+        { name: "FILTER", category: "Row & Filter Context", subCategory: "Table",
+          purposeMm: "ဇယားတစ်ခုကို အခြေအနေအရ စစ်ထုတ်ရန်။",
+          exampleMm: `// ဥပမာ - ရောင်းအား > 1000 ရှိသော အတန်းများ\nFILTER( Sales, [Amount] > 1000 )\n\n————— Syntax ရှင်းလင်းချက် —————\nFILTER( <table> , <condition> )\n• ပထမ: ဇယား\n• ဒုတိယ: အခြေအနေ`,
+          purposeEn: "Returns a table filtered by a condition.",
+          exampleEn: `// Example - rows with sales > 1000\nFILTER( Sales, [Amount] > 1000 )\n\n————— Syntax Explanation —————\nFILTER( <table> , <condition> )` },
+        { name: "VALUES", category: "Row & Filter Context", subCategory: "Table",
+          purposeMm: "ကော်လံတစ်ခုရှိ ထပ်မနေသော တန်ဖိုးများကို ဇယားအဖြစ် ပြန်ရန်။",
+          exampleMm: `// ဥပမာ - ထပ်မနေသော Category များ\nVALUES( Product[Category] )\n\n————— Syntax ရှင်းလင်းချက် —————\nVALUES( <table_or_column> )\n• parameter: ဇယား သို့မဟုတ် ကော်လံ။`,
+          purposeEn: "Returns a one-column table of unique values from a column.",
+          exampleEn: `// Example - unique categories\nVALUES( Product[Category] )\n\n————— Syntax Explanation —————\nVALUES( <table_or_column> )` },
+        { name: "ALL", category: "Row & Filter Context", subCategory: "Table",
+          purposeMm: "ဇယား သို့မဟုတ် ကော်လံတစ်ခုမှ filter အားလုံးကို ဖယ်ရှားပြီး ဇယားပြန်ရန်။",
+          exampleMm: `// ဥပမာ - ထုတ်ကုန်အားလုံး (filter များကိုလျစ်လျူရှု)\nALL( Product )\n\n————— Syntax ရှင်းလင်းချက် —————\nALL( <table_or_column> )\n• parameter: ဇယား သို့မဟုတ် ကော်လံ။`,
+          purposeEn: "Returns all rows in a table or all values in a column, ignoring any filters.",
+          exampleEn: `// Example - all products (ignoring filters)\nALL( Product )\n\n————— Syntax Explanation —————\nALL( <table_or_column> )` },
+        { name: "CALCULATETABLE", category: "Row & Filter Context", subCategory: "Table",
+          purposeMm: "CALCULATE နှင့်တူသော်လည်း ဇယားတစ်ခုလုံးကို ပြန်ရန်။",
+          exampleMm: `// ဥပမာ - အီလက်ထရွန်းနစ်ပစ္စည်းများအတွက် ရောင်းအားဇယား\nCALCULATETABLE( Sales, Product[Category] = "Electronics" )\n\n————— Syntax ရှင်းလင်းချက် —————\nCALCULATETABLE( <table> , <filter1> , <filter2> , ... )\n• ပထမ: ဇယား\n• နောက်မှ: filter များ`,
+          purposeEn: "Evaluates a table expression in a modified filter context.",
+          exampleEn: `// Example - sales table for Electronics category\nCALCULATETABLE( Sales, Product[Category] = "Electronics" )\n\n————— Syntax Explanation —————\nCALCULATETABLE( <table> , <filter1> , <filter2> , ... )` },
+
+        // Table Manipulation
+        { name: "SUMMARIZE", category: "Table Manipulation", subCategory: "Grouping",
+          purposeMm: "ဇယားတစ်ခုကို အုပ်စုဖွဲ့ပြီး အကျဉ်းချုပ်ဇယား ဖန်တီးရန်။",
+          exampleMm: `// ဥပမာ - Category အလိုက် စုစုပေါင်းရောင်းအား\nSUMMARIZE( Sales, Product[Category], "Total Sales", SUM(Sales[Amount]) )\n\n————— Syntax ရှင်းလင်းချက် —————\nSUMMARIZE( <table> , <group_by_column> , <name> , <expression> , ... )\n• ပထမ: ဇယား\n• ဒုတိယ: အုပ်စုဖွဲ့မည့်ကော်လံ\n• နောက်မှ: ကော်လံအမည်နှင့် တွက်ချက်မည့် expression အတွဲများ`,
+          purposeEn: "Creates a summary table grouping by specified columns.",
+          exampleEn: `// Example - total sales by category\nSUMMARIZE( Sales, Product[Category], "Total Sales", SUM(Sales[Amount]) )\n\n————— Syntax Explanation —————\nSUMMARIZE( <table> , <group_by_column> , <name> , <expression> , ... )` },
+        { name: "SELECTCOLUMNS", category: "Table Manipulation", subCategory: "Projection",
+          purposeMm: "ဇယားတစ်ခုမှ ကော်လံအချို့ကို ရွေးချယ်ကာ ဇယားအသစ်ဖန်တီးရန်။",
+          exampleMm: `// ဥပမာ - Product ဇယားမှ Name နှင့် Price ကိုသာ ယူခြင်း\nSELECTCOLUMNS( Product, "Product Name", Product[Name], "Price", Product[Price] )\n\n————— Syntax ရှင်းလင်းချက် —————\nSELECTCOLUMNS( <table> , <name1> , <expression1> , <name2> , <expression2> , ... )`,
+          purposeEn: "Returns a table with selected columns (and new columns defined by expressions).",
+          exampleEn: `// Example - select only Name and Price from Product\nSELECTCOLUMNS( Product, "Product Name", Product[Name], "Price", Product[Price] )\n\n————— Syntax Explanation —————\nSELECTCOLUMNS( <table> , <name1> , <expression1> , ... )` },
+        { name: "UNION", category: "Table Manipulation", subCategory: "Combine",
+          purposeMm: "ဇယားနှစ်ခု သို့မဟုတ် ထို့ထက်ပိုသော ဇယားများကို ဒေါင်လိုက်ပေါင်းရန်။",
+          exampleMm: `// ဥပမာ - ၂၀၂၃ နှင့် ၂၀၂၄ ရောင်းအားဇယားများကို ပေါင်းခြင်း\nUNION( Sales2023, Sales2024 )\n\n————— Syntax ရှင်းလင်းချက် —————\nUNION( <table1> , <table2> , ... )\n• ဇယားများအားလုံးတွင် ကော်လံအရေအတွက်တူရမည်။`,
+          purposeEn: "Combines two or more tables vertically (appends rows).",
+          exampleEn: `// Example - combine sales tables from 2023 and 2024\nUNION( Sales2023, Sales2024 )\n\n————— Syntax Explanation —————\nUNION( <table1> , <table2> , ... )` }
+    ];
+
+    // ---------- UI Text ----------
+    const uiText = {
+        mm: {
+            langIndicator: "မြန်မာ",
+            subhead: "🔍 Category နှင့် Sub Category အလိုက် စီစဉ်ပြီး ရှာဖွေနိုင်။ စာမျက်နှာအပြည့် ကြည့်ရှုနိုင်။",
+            thFunction: "Function",
+            thPurpose: "ရည်ရွယ်ချက် (ဘာကြောင့်သုံးတာလဲ)",
+            thExample: "ဥပမာ + Syntax ရှင်းလင်းချက်",
+            footer: "⚡ မှတ်ချက်များကို <span style='color:#b8e0b8;'>အစိမ်းရောင်</span> ဖြင့်ပြထားသည်။ ကုဒ်ကို နှစ်ချက်နှိပ်ပြီး ကူးယူနိုင်ပါသည်။",
+            searchPlaceholder: "ရှာဖွေရန်... (ဥပမာ - CALCULATE, SUMX, IF)",
+            statsPrefix: "ပြသနေသည်",
+            statsSuffix: "ခု (စုစုပေါင်း",
+            of: "၏",
+            total: "ခု)",
+            noResults: "✨ ရှာဖွေတွေ့ရှိချက်မရှိပါ။ အခြားစာလုံးဖြင့် ရှာကြည့်ပါ။",
+            allCategories: "All Categories / အားလုံး",
+            allSubCategories: "All Sub Categories / အားလုံး"
+        },
+        en: {
+            langIndicator: "English",
+            subhead: "🔍 Browse by Category and Sub Category. Full page view.",
+            thFunction: "Function",
+            thPurpose: "Purpose (Why use it)",
+            thExample: "Example + Syntax Explanation",
+            footer: "⚡ Comments are shown in <span style='color:#b8e0b8;'>green</span>. Double-click code to copy.",
+            searchPlaceholder: "Search... (e.g., CALCULATE, SUMX, IF)",
+            statsPrefix: "Showing",
+            statsSuffix: "of",
+            of: "of",
+            total: "total",
+            noResults: "✨ No matching functions found. Try another term.",
+            allCategories: "All Categories / အားလုံး",
+            allSubCategories: "All Sub Categories / အားလုံး"
+        }
+    };
+
+    let currentLang = 'mm';
+
+    // DOM elements
+    const langIndicator = document.getElementById('lang-indicator');
+    const subheadText = document.getElementById('subhead-text');
+    const thFunction = document.getElementById('th-function');
+    const thPurpose = document.getElementById('th-purpose');
+    const thExample = document.getElementById('th-example');
+    const footerText = document.getElementById('footer-text');
+    const searchInput = document.getElementById('searchInput');
+    const langToggle = document.getElementById('langToggle');
+    const categorySelect = document.getElementById('categorySelect');
+    const subCategorySelect = document.getElementById('subCategorySelect');
+    const visibleCountSpan = document.getElementById('visibleCount');
+    const statsDisplay = document.getElementById('statsDisplay');
+    const tbody = document.getElementById('tableBody');
+
+    // Populate category dropdown
+    function populateCategories() {
+        const categories = [...new Set(daxFunctions.map(f => f.category))].sort();
+        categorySelect.innerHTML = `<option value="all">${uiText[currentLang].allCategories}</option>`;
+        categories.forEach(cat => {
+            const option = document.createElement('option');
+            option.value = cat;
+            option.textContent = cat;
+            categorySelect.appendChild(option);
+        });
+    }
+
+    // Populate subcategory dropdown based on selected category
+    function populateSubCategories(selectedCategory) {
+        const subCategories = selectedCategory === 'all' 
+            ? [...new Set(daxFunctions.map(f => f.subCategory))].sort()
+            : [...new Set(daxFunctions.filter(f => f.category === selectedCategory).map(f => f.subCategory))].sort();
+        subCategorySelect.innerHTML = `<option value="all">${uiText[currentLang].allSubCategories}</option>`;
+        subCategories.forEach(sub => {
+            const option = document.createElement('option');
+            option.value = sub;
+            option.textContent = sub;
+            subCategorySelect.appendChild(option);
+        });
+    }
+
+    // Update UI language
+    function updateUILanguage() {
+        const txt = uiText[currentLang];
+        langIndicator.innerText = txt.langIndicator;
+        subheadText.innerText = txt.subhead;
+        thFunction.innerText = txt.thFunction;
+        thPurpose.innerText = txt.thPurpose;
+        thExample.innerText = txt.thExample;
+        footerText.innerHTML = txt.footer;
+        searchInput.placeholder = txt.searchPlaceholder;
+        langToggle.innerText = currentLang === 'mm' ? 'English' : 'မြန်မာ';
+        // Re-populate dropdowns with current language text
+        const selectedCat = categorySelect.value;
+        const selectedSub = subCategorySelect.value;
+        populateCategories();
+        categorySelect.value = selectedCat;
+        populateSubCategories(selectedCat);
+        subCategorySelect.value = selectedSub;
+    }
+
+    // Highlight comments
+    function highlightComments(exampleText) {
+        let lines = exampleText.split('\n');
+        for (let i = 0; i < lines.length; i++) {
+            let idx = lines[i].indexOf('//');
+            if (idx !== -1 && !lines[i].includes('"//"') && !lines[i].includes("'//'")) {
+                let before = lines[i].substring(0, idx);
+                let comment = lines[i].substring(idx);
+                lines[i] = before + '<span class="comment">' + comment + '</span>';
+            }
+        }
+        return lines.join('\n');
+    }
+
+    // Render table
+    function renderTable() {
+        const filterText = searchInput.value.toLowerCase();
+        const selectedCategory = categorySelect.value;
+        const selectedSubCategory = subCategorySelect.value;
+
+        const filtered = daxFunctions.filter(item => {
+            // Category filter
+            if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
+            // SubCategory filter
+            if (selectedSubCategory !== 'all' && item.subCategory !== selectedSubCategory) return false;
+            // Text search
+            const name = item.name.toLowerCase();
+            const purpose = currentLang === 'mm' ? item.purposeMm.toLowerCase() : item.purposeEn.toLowerCase();
+            const example = currentLang === 'mm' ? item.exampleMm.toLowerCase() : item.exampleEn.toLowerCase();
+            return name.includes(filterText) || purpose.includes(filterText) || example.includes(filterText);
+        });
+
+        visibleCountSpan.innerText = filtered.length;
+        const totalCount = daxFunctions.length;
+        const txt = uiText[currentLang];
+        statsDisplay.innerText = `${txt.statsPrefix} ${filtered.length} ${txt.of} ${totalCount} ${txt.total}`;
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:3rem; color:#4f6f8f;">${txt.noResults}</td></tr>`;
+            return;
+        }
+
+        let html = "";
+        filtered.forEach(f => {
+            const name = f.name;
+            const purpose = currentLang === 'mm' ? f.purposeMm : f.purposeEn;
+            let example = currentLang === 'mm' ? f.exampleMm : f.exampleEn;
+            const syntaxMarker = currentLang === 'mm' ? '————— Syntax ရှင်းလင်းချက် —————' : '————— Syntax Explanation —————';
+            example = example.replace(/————— Syntax (ရှင်းလင်းချက်|Explanation) —————/g, `<div class="syntax-title">${syntaxMarker}</div>`);
+            const highlightedExample = highlightComments(example);
+            html += `<tr>
+                <td><span class="function-name">${name}</span></td>
+                <td class="purpose">${purpose}</td>
+                <td>
+                    <div class="example-block">${highlightedExample}</div>
+                    <div class="copy-note">👆 ${currentLang === 'mm' ? 'ကုဒ်ကို နှစ်ချက်နှိပ်ပြီး ကူးယူပါ' : 'Double-click code to copy'}</div>
+                </td>
+            </tr>`;
+        });
+        tbody.innerHTML = html;
+    }
+
+    // Event listeners
+    searchInput.addEventListener('input', renderTable);
+    categorySelect.addEventListener('change', () => {
+        populateSubCategories(categorySelect.value);
+        renderTable();
+    });
+    subCategorySelect.addEventListener('change', renderTable);
+    langToggle.addEventListener('click', () => {
+        currentLang = currentLang === 'mm' ? 'en' : 'mm';
+        updateUILanguage();
+        renderTable();
+    });
+
+    // Initial setup
+    populateCategories();
+    populateSubCategories('all');
+    updateUILanguage();
+    renderTable();
+</script>
+</body>
+</html>
